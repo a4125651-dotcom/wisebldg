@@ -1,0 +1,35 @@
+<?php
+/**
+ * 기본 설정. 실제 비밀값(DB 비밀번호, 문자 API 키 등)은 config.local.php 에 있고,
+ * 그 파일은 GitHub Actions 배포 때 저장소 Secrets 로부터 만들어집니다(저장소에 올리지 않음).
+ */
+$defaults = [
+    'db_host'        => 'localhost',
+    'db_port'        => 3306,
+    'db_name'        => '',
+    'db_user'        => '',
+    'db_pass'        => '',
+
+    // 관리자 계정: 관리자가 한 명도 없을 때 이 값으로 처음 한 번 만들어집니다.
+    'admin_id'       => 'admin',
+    'admin_password' => '',
+
+    // 문자 발송(알리고 https://smartsms.aligo.in). 비어 있으면 문자 대신 이메일로 알립니다.
+    'aligo_key'      => '',
+    'aligo_user_id'  => '',
+    'aligo_sender'   => '',
+
+    'mail_from'      => 'no-reply@wisebldg.kr',
+    'site_url'       => 'https://wisebldg.kr',
+    'debug'          => false,
+];
+
+$local = [];
+if (is_file(__DIR__ . '/config.local.php')) {
+    $loaded = require __DIR__ . '/config.local.php';
+    if (is_array($loaded)) {
+        $local = $loaded;
+    }
+}
+
+return array_merge($defaults, $local);

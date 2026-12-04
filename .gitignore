@@ -3,5 +3,10 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+.claude/
 *.log
 node_modules/
+
+# 서버 비밀 설정과 런타임 파일
+app/config.local.php
+app/storage/
