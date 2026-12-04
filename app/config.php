@@ -20,7 +20,7 @@ $defaults = [
     'aligo_sender'   => '',
 
     // 검색엔진 소유확인 코드(meta 태그의 content 값). 관리자 설정에 값이 있으면 그쪽이 우선입니다.
-    'naver_verify'   => '',
+    'naver_verify'   => '1b078f691f1d0ad466c7f6fe2519b87a16c9e515',
     'google_verify'  => '',
 
     'mail_from'      => 'no-reply@wisebldg.kr',
