@@ -13,3 +13,7 @@ GitHub 저장소 **Settings → Secrets and variables → Actions**에 아래 3�
 | `FTP_PASSWORD` | FTP 비밀번호 |
 
 등록 후 **Actions → Deploy to Cafe24 → Run workflow**로 수동 실행하거나, 파일을 수정해 push하면 배포됩니다.
+
+## 문제 해결
+
+- `550 Operation not permitted`: 카페24 호스팅관리 → 보안관리 → **FTP/Shell 접속설정**에서 해외 IP 접속을 허용합니다 (GitHub Actions 서버는 해외에 있음).
