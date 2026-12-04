@@ -1,21 +1,15 @@
 # wisebldg
 
-정적 홈페이지. GitHub Pages로 호스팅하고, 카페24에서 구매한 도메인 `wisebldg.kr`을 연결합니다.
-`main` 브랜치에 push하면 1~2분 뒤 https://wisebldg.kr 에 반영됩니다.
+정적 홈페이지. 코드는 GitHub에서 관리하고, `main` 브랜치에 push하면 GitHub Actions가 카페24 웹호스팅 `/www/`로 FTP 자동 배포합니다. 도메인 `wisebldg.kr`은 카페24 호스팅에 연결된 상태를 유지합니다.
 
-## GitHub Pages 설정
+## 배포 설정
 
-**Settings → Pages**
-- Source: Deploy from a branch → `main` / `(root)`
-- Custom domain: `wisebldg.kr` (저장소의 `CNAME` 파일과 같은 값)
-- DNS 확인 후 **Enforce HTTPS** 체크
+GitHub 저장소 **Settings → Secrets and variables → Actions**에 아래 3개를 등록합니다.
 
-## 카페24 DNS 설정 (wisebldg.kr)
+| Name | 값 |
+|---|---|
+| `FTP_SERVER` | 카페24 FTP 주소 (호스팅관리 → FTP 정보) |
+| `FTP_USERNAME` | FTP 아이디 |
+| `FTP_PASSWORD` | FTP 비밀번호 |
 
-| 호스트 | 타입 | 값 |
-|---|---|---|
-| `wisebldg.kr` (@) | A | `185.199.108.153` |
-| `wisebldg.kr` (@) | A | `185.199.109.153` |
-| `wisebldg.kr` (@) | A | `185.199.110.153` |
-| `wisebldg.kr` (@) | A | `185.199.111.153` |
-| `www` | CNAME | `a4125651-dotcom.github.io` |
+등록 후 **Actions → Deploy to Cafe24 → Run workflow**로 수동 실행하거나, 파일을 수정해 push하면 배포됩니다.
