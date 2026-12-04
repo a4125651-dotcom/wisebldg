@@ -24,7 +24,7 @@ function notify_consult(array $consult): array
 
     $email = trim(setting('notify_email'));
     if ($email !== '') {
-        if (filter_var($email, FILTER_VALIDATE_EMAIL) && send_mail_utf8($email, '[지혜로운빌딩] 새 상담 신청', $message . "\n\n관리자 페이지: " . rtrim((string) cfg('site_url'), '/') . '/admin/')) {
+        if (filter_var($email, FILTER_VALIDATE_EMAIL) && send_mail_utf8($email, '[지혜로운빌딩] 새 상담 신청', $message . "\n\n관리자 페이지: " . base_url() . '/admin/')) {
             return ['ok' => true, 'error' => ''];
         }
         $errors[] = '이메일: 발송 실패';

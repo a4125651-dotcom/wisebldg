@@ -99,6 +99,10 @@ function setting(string $key): string
 {
     $all = settings();
     $value = (string) ($all[$key] ?? '');
+    // 검색엔진 소유확인 코드: 관리자 설정이 비어 있으면 config.php 값 사용
+    if ($value === '' && in_array($key, ['naver_verify', 'google_verify'], true)) {
+        $value = (string) cfg($key);
+    }
     // 화면에 꼭 필요한 값이 비어 있으면 기본값 사용
     if ($value === '' && in_array($key, ['phone', 'youtube_url', 'sns_youtube', 'sns_instagram', 'sns_blog', 'sns_threads', 'retention_days'], true)) {
         $value = setting_defaults()[$key];
@@ -250,6 +254,18 @@ function is_https(): bool
     }
     $proto = strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
     return $proto === 'https';
+}
+
+/**
+ * 검색엔진·공유용 기준 주소 (끝에 / 없음).
+ * 도메인은 site_url 고정(www 없는 주소), 프로토콜은 SSL 적용 여부에 맞춥니다:
+ * 'HTTPS 강제'를 켰거나 지금 https 로 접속했으면 https, 아니면 http.
+ */
+function base_url(): string
+{
+    $host = (string) parse_url((string) cfg('site_url'), PHP_URL_HOST) ?: 'wisebldg.kr';
+    $https = setting('force_https') === '1' || is_https();
+    return ($https ? 'https' : 'http') . '://' . $host;
 }
 
 /** 관리자 설정에서 'HTTPS 강제'를 켜면 http 접속을 https로 보냅니다. */
