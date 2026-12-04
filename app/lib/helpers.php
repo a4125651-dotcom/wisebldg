@@ -100,7 +100,7 @@ function setting(string $key): string
     $all = settings();
     $value = (string) ($all[$key] ?? '');
     // 검색엔진 소유확인 코드: 관리자 설정이 비어 있으면 config.php 값 사용
-    if ($value === '' && in_array($key, ['naver_verify', 'google_verify'], true)) {
+    if ($value === '' && in_array($key, ['naver_verify', 'google_verify', 'notify_email'], true)) {
         $value = (string) cfg($key);
     }
     // 화면에 꼭 필요한 값이 비어 있으면 기본값 사용

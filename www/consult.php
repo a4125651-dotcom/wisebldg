@@ -41,14 +41,33 @@ if ($errors) {
     json_out(['ok' => false, 'errors' => $errors], 422);
 }
 
-$pdo = db();
-if (!$pdo) {
-    json_out(['ok' => false, 'message' => $fallbackMsg], 503);
-}
-
 $phone = format_phone($phone);
 $ip = client_ip();
 $createdAt = now();
+$okMsg = '신청이 접수됐어요. 곧 연락드리겠습니다.';
+
+$pdo = db();
+if (!$pdo) {
+    // DB를 쓸 수 없을 때: 담당자에게 바로 알리고, 웹에서 열리지 않는 곳에 백업 기록을 남깁니다.
+    $r = notify_consult(['id' => 'DB미연결', 'name' => $name, 'phone' => $phone, 'created_at' => $createdAt]);
+    $dir = STORAGE_DIR . '/pending';
+    if (!is_dir($dir)) {
+        @mkdir($dir, 0700, true);
+        @file_put_contents($dir . '/.htaccess', "Require all denied\nDeny from all\n");
+    }
+    $line = json_encode([
+        'created_at' => $createdAt, 'name' => $name, 'phone' => $phone, 'ip' => $ip,
+        'notified' => $r['ok'], 'error' => $r['error'],
+    ], JSON_UNESCAPED_UNICODE) . "\n";
+    $saved = @file_put_contents($dir . '/consults-' . date('Y-m') . '.jsonl', $line, FILE_APPEND | LOCK_EX) !== false;
+    if (!$saved) {
+        log_error('consult', 'DB 미연결 백업 기록 실패');
+    }
+    if ($r['ok']) {
+        json_out(['ok' => true, 'message' => $okMsg]);
+    }
+    json_out(['ok' => false, 'message' => $fallbackMsg], 503);
+}
 
 try {
     // 같은 IP 1분 3회 제한
@@ -93,4 +112,4 @@ if (!$isDuplicate) {
 
 run_daily_maintenance();
 
-json_out(['ok' => true, 'message' => '신청이 접수됐어요. 곧 연락드리겠습니다.']);
+json_out(['ok' => true, 'message' => $okMsg]);

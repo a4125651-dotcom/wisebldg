@@ -24,7 +24,13 @@ function notify_consult(array $consult): array
 
     $email = trim(setting('notify_email'));
     if ($email !== '') {
-        if (filter_var($email, FILTER_VALIDATE_EMAIL) && send_mail_utf8($email, '[지혜로운빌딩] 새 상담 신청', $message . "\n\n관리자 페이지: " . base_url() . '/admin/')) {
+        $body = "지혜로운빌딩 홈페이지로 상담 신청이 들어왔습니다.\n\n"
+              . '성함: ' . $consult['name'] . "\n"
+              . '연락처: ' . $consult['phone'] . "\n"
+              . '신청 시각: ' . $when . "\n\n"
+              . $message . "\n\n"
+              . '관리자 페이지: ' . base_url() . "/admin/\n";
+        if (filter_var($email, FILTER_VALIDATE_EMAIL) && send_mail_utf8($email, '[지혜로운빌딩 상담 신청] ' . $consult['name'] . ' / ' . $consult['phone'], $body)) {
             return ['ok' => true, 'error' => ''];
         }
         $errors[] = '이메일: 발송 실패';
@@ -105,7 +111,13 @@ function send_mail_utf8(string $to, string $subject, string $body): bool
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: base64',
     ];
-    $ok = @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', chunk_split(base64_encode($body)), implode("\r\n", $headers));
+    $encSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $encBody = chunk_split(base64_encode($body));
+    // 봉투 발신자를 From 과 맞춰 수신 서버(네이버 등)의 SPF 검사를 통과하도록 함
+    $ok = @mail($to, $encSubject, $encBody, implode("\r\n", $headers), '-f' . $from);
+    if (!$ok) {
+        $ok = @mail($to, $encSubject, $encBody, implode("\r\n", $headers));
+    }
     if (!$ok) {
         log_error('mail', "mail() 실패: $to");
     }

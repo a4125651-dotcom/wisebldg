@@ -23,6 +23,9 @@ $defaults = [
     'naver_verify'   => '1b078f691f1d0ad466c7f6fe2519b87a16c9e515',
     'google_verify'  => '',
 
+    // 상담 신청 알림 이메일. 관리자 설정에 값이 있으면 그쪽이 우선입니다.
+    'notify_email'   => 'ii1253ii@naver.com',
+
     'mail_from'      => 'no-reply@wisebldg.kr',
     'site_url'       => 'https://wisebldg.kr',
     'debug'          => false,
