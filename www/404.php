@@ -6,7 +6,7 @@ http_response_code(404);
 $phone = setting('phone');
 $tel = tel_href($phone);
 $pageTitle = '페이지를 찾을 수 없습니다 · 지혜로운빌딩';
-$canonicalPath = '/';
+$noIndex = true; // 없는 페이지는 검색에 나오지 않게 함
 $noHeroPreload = true;
 
 header('Content-Type: text/html; charset=utf-8');

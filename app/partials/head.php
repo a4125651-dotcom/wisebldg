@@ -49,8 +49,12 @@ $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($metaDesc) ?>">
 <meta name="keywords" content="빌딩매매,건물매매,건물주,빌딩매각,건물매입,지혜로운빌딩,이지혜팀장">
+<?php if (!empty($noIndex)): ?>
+<meta name="robots" content="noindex">
+<?php else: ?>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="<?= e($canonical) ?>">
+<?php endif; ?>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="지혜로운빌딩">
 <meta property="og:title" content="<?= e($pageTitle) ?>">

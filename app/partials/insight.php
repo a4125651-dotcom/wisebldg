@@ -1,5 +1,6 @@
 <?php
 $thumb = $ytId === 'quoDQGFdg1w' ? 'assets/img/video-thumb.jpg' : 'https://i.ytimg.com/vi/' . rawurlencode($ytId) . '/hqdefault.jpg';
+$thumbAlt = $ytId === 'quoDQGFdg1w' ? '지혜로운빌딩 유튜브 영상: 북촌 넘버원 매물' : '지혜로운빌딩 유튜브 영상';
 $snsItems = [
     ['key' => 'sns_youtube',   'name' => '유튜브',      'cls' => 'yt-c', 'type' => 'youtube',
      'svg' => '<svg viewBox="0 0 24 24" width="20" height="20" fill="#fff" aria-hidden="true"><path d="M9 7l8 5-8 5z"/></svg>'],
@@ -14,7 +15,7 @@ $snsItems = [
 <section class="band" id="channel">
   <div class="wrap ch">
     <a class="yt" id="ytbox" href="https://www.youtube.com/watch?v=<?= e($ytId) ?>" target="_blank" rel="noopener" data-yt="<?= e($ytId) ?>" aria-label="유튜브 영상 재생">
-      <img src="<?= e($thumb) ?>" alt="" width="800" height="450" loading="lazy" decoding="async">
+      <img src="<?= e($thumb) ?>" alt="<?= e($thumbAlt) ?>" width="800" height="450" loading="lazy" decoding="async">
       <span class="play"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 5l14 8-14 8z" fill="#15253D"/></svg></span>
     </a>
     <div>
