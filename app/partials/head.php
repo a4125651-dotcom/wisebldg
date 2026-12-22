@@ -1,6 +1,6 @@
 <?php
 $siteUrl = base_url();
-$desc = 'BSN빌사남중개법인 지혜로운빌딩 이지혜 공인중개사. 빌딩 매입·매각, 임대, 투자 컨설팅부터 자산 세팅까지 함께합니다. 상담 ' . $phone;
+$desc = '빌딩 매입·매각, 임대, 투자 컨설팅까지. BSN빌사남중개법인 지혜로운빌딩 이지혜 공인중개사가 함께합니다.'; // 네이버 권장: 80자 이내
 $pageTitle = $pageTitle ?? '지혜로운빌딩 이지혜 팀장';
 $canonical = $siteUrl . ($canonicalPath ?? '/');
 $ogImage = $siteUrl . '/assets/img/og-image.jpg';
