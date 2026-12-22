@@ -64,8 +64,8 @@ $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
 <meta name="twitter:description" content="<?= e($desc) ?>">
 <meta name="twitter:image" content="<?= e($ogImage) ?>">
 <meta name="theme-color" content="#15253D">
-<?php if (setting('naver_verify') !== ''): ?><meta name="naver-site-verification" content="<?= e(setting('naver_verify')) ?>">
-<?php endif; ?>
+<?php foreach (array_filter(explode(',', setting('naver_verify'))) as $code): ?><meta name="naver-site-verification" content="<?= e($code) ?>">
+<?php endforeach; ?>
 <?php if (setting('google_verify') !== ''): ?><meta name="google-site-verification" content="<?= e(setting('google_verify')) ?>">
 <?php endif; ?>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">

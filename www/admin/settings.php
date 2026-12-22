@@ -84,7 +84,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             if (preg_match('/content=["\']([^"\']+)["\']/', $in[$k], $mm)) {
                 $in[$k] = $mm[1];
             }
-            $in[$k] = preg_replace('/[^A-Za-z0-9_\-]/', '', $in[$k]);
+            $in[$k] = preg_replace('/[^A-Za-z0-9_,\-]/', '', $in[$k]);
         }
 
         if (!$errors) {
