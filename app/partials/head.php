@@ -1,6 +1,7 @@
 <?php
 $siteUrl = base_url();
 $desc = '빌딩매매·건물매매, 건물매입부터 빌딩매각까지 건물주의 고민을 함께합니다. BSN빌사남중개법인 지혜로운빌딩 이지혜팀장'; // 네이버 권장: 80자 이내
+$metaDesc = $pageDesc ?? $desc; // 페이지별 설명이 있으면 그것을 사용
 $pageTitle = $pageTitle ?? '빌딩매매·건물매매 | 지혜로운빌딩 이지혜팀장';
 $canonical = $siteUrl . ($canonicalPath ?? '/');
 $ogImage = $siteUrl . '/assets/img/og-image.jpg';
@@ -46,14 +47,14 @@ $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title><?= e($pageTitle) ?></title>
-<meta name="description" content="<?= e($desc) ?>">
+<meta name="description" content="<?= e($metaDesc) ?>">
 <meta name="keywords" content="빌딩매매,건물매매,건물주,빌딩매각,건물매입,지혜로운빌딩,이지혜팀장">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="지혜로운빌딩">
 <meta property="og:title" content="<?= e($pageTitle) ?>">
-<meta property="og:description" content="<?= e($desc) ?>">
+<meta property="og:description" content="<?= e($metaDesc) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:image" content="<?= e($ogImage) ?>">
 <meta property="og:image:width" content="1200">
@@ -62,7 +63,7 @@ $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<?= e($pageTitle) ?>">
-<meta name="twitter:description" content="<?= e($desc) ?>">
+<meta name="twitter:description" content="<?= e($metaDesc) ?>">
 <meta name="twitter:image" content="<?= e($ogImage) ?>">
 <meta name="theme-color" content="#15253D">
 <?php foreach (array_filter(explode(',', setting('naver_verify'))) as $code): ?><meta name="naver-site-verification" content="<?= e($code) ?>">

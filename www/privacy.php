@@ -6,6 +6,7 @@ enforce_https();
 $phone = setting('phone');
 $tel = tel_href($phone);
 $pageTitle = '개인정보처리방침 · 지혜로운빌딩';
+$pageDesc = '지혜로운빌딩 상담 신청 시 수집하는 개인정보의 항목, 이용 목적, 보관 기간과 파기 방법을 안내합니다.';
 $canonicalPath = '/privacy.php';
 $noHeroPreload = true;
 $smsVendor = cfg('aligo_key') ? '(주)알리고 — 상담 신청 알림 문자 발송' : '';

@@ -3,12 +3,13 @@
 require __DIR__ . '/_boot.php';
 
 $base = base_url();
-$lastmod = function (string $file): string {
-    $t = @filemtime($file);
+// 여러 파일 중 가장 최근에 바뀐 날짜
+$lastmod = function (string ...$files): string {
+    $t = max(array_map(function ($f) { return (int) @filemtime($f); }, $files ?: [__FILE__]));
     return date('Y-m-d', $t ?: time());
 };
 $pages = [
-    ['loc' => $base . '/',            'lastmod' => $lastmod(APP_DIR . '/partials/hero.php'), 'changefreq' => 'weekly', 'priority' => '1.0',
+    ['loc' => $base . '/',            'lastmod' => $lastmod(...(glob(APP_DIR . '/partials/*.php') ?: [])), 'changefreq' => 'weekly', 'priority' => '1.0',
      'images' => [
         ['loc' => $base . '/assets/img/profile-main.jpg',  'title' => '지혜로운빌딩 이지혜 팀장'],
         ['loc' => $base . '/assets/img/profile-about.jpg', 'title' => 'BSN빌사남중개법인 이지혜 팀장'],
