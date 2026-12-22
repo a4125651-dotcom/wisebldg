@@ -1,7 +1,7 @@
 <?php
 $siteUrl = base_url();
-$desc = '빌딩 매입·매각, 임대, 투자 컨설팅까지. BSN빌사남중개법인 지혜로운빌딩 이지혜 공인중개사가 함께합니다.'; // 네이버 권장: 80자 이내
-$pageTitle = $pageTitle ?? '지혜로운빌딩 이지혜 팀장';
+$desc = '빌딩매매·건물매매, 건물매입부터 빌딩매각까지 건물주의 고민을 함께합니다. BSN빌사남중개법인 지혜로운빌딩 이지혜팀장'; // 네이버 권장: 80자 이내
+$pageTitle = $pageTitle ?? '빌딩매매·건물매매 | 지혜로운빌딩 이지혜팀장';
 $canonical = $siteUrl . ($canonicalPath ?? '/');
 $ogImage = $siteUrl . '/assets/img/og-image.jpg';
 
@@ -11,14 +11,14 @@ $org = [
     '@type'       => 'RealEstateAgent',
     '@id'         => $siteUrl . '/#agent',
     'name'        => '지혜로운빌딩 이지혜 공인중개사',
-    'alternateName' => ['지혜로운빌딩', '이지혜 팀장'],
+    'alternateName' => ['지혜로운빌딩', '이지혜 팀장', '이지혜팀장'],
     'url'         => $siteUrl . '/',
     'telephone'   => '+82-' . ltrim(format_phone($phone), '0'),
     'image'       => $ogImage,
     'logo'        => $siteUrl . '/assets/img/favicon.svg',
     'description' => $desc,
     'areaServed'  => ['@type' => 'Country', 'name' => '대한민국'],
-    'knowsAbout'  => ['빌딩 매매', '빌딩 매입', '빌딩 매각', '빌딩 임대', '부동산 투자 컨설팅'],
+    'knowsAbout'  => ['빌딩매매', '건물매매', '건물매입', '빌딩매각', '빌딩 임대', '부동산 투자 컨설팅'],
     'parentOrganization' => ['@type' => 'Organization', 'name' => 'BSN빌사남중개법인'],
     'employee'    => [
         '@type'    => 'Person',
@@ -47,6 +47,7 @@ $jsonFlags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title><?= e($pageTitle) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
+<meta name="keywords" content="빌딩매매,건물매매,건물주,빌딩매각,건물매입,지혜로운빌딩,이지혜팀장">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta property="og:type" content="website">

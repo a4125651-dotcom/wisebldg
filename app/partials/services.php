@@ -2,7 +2,7 @@
   <div class="wrap">
     <p class="label">전문 분야</p>
     <h2>빌딩 거래에 필요한 모든 것, 함께합니다</h2>
-    <p class="lead">사고, 팔고, 채우는 일. 따로 찾아다니지 않으셔도 됩니다.</p>
+    <p class="lead">빌딩매매와 건물매매, 건물매입부터 빌딩매각까지. 예비 건물주도, 이미 건물주이신 분도 따로 찾아다니지 않으셔도 됩니다. 지혜로운빌딩 이지혜팀장이 함께합니다.</p>
     <div class="svc">
       <article>
         <svg viewBox="0 0 44 44" fill="none" stroke="#15253D" stroke-width="1.4" aria-hidden="true"><rect x="10" y="6" width="18" height="32"/><path d="M28 16h8v22h-8M14 12h3M21 12h3M14 18h3M21 18h3M14 24h3M21 24h3M17 38v-7h4v7M4 38h36"/></svg>
